@@ -192,39 +192,6 @@ async function loadMatches() {
   } catch (e) { list.innerHTML = `<div class="error-msg">Ошибка: ${e.message}</div>`; }
 }
 
-function getMatchStatus(match) {
-  if (match.winner) return 'finished';
-  if (match.date < new Date()) return 'finished'; // Если дата прошла, а победителя нет - считаем завершенным
-  return 'live';
-}
-
-    mainBtn.style.display = "block";
-    mainBtn.href = `live10.html?gameid=${activeMatch.gameid}`;
-    mainBtn.className = isLive ? "main-btn live" : "main-btn";
-
-    const aHome = TEAM_FULL[activeMatch.home] || activeMatch.home, aVis = TEAM_FULL[activeMatch.visitor] || activeMatch.visitor;
-    mainBtn.innerHTML = isLive ? `🔴 Смотреть LIVE: ${aHome} — ${aVis}` : `▶ Смотреть матч: ${aHome} — ${aVis}`;
-
-    list.innerHTML = matches.map(m => {
-      const score = (m.home_goals !== null && m.visitor_goals !== null) ? `${m.home_goals} : ${m.visitor_goals}` : "- : -";
-      const homeName = TEAM_FULL[m.home] || m.home, visName = TEAM_FULL[m.visitor] || m.visitor;
-
-      let statusText = 'Скоро', statusClass = '';
-      if (isFinished(m)) {
-        statusText = 'Завершён';
-      } else if (m.status === 'live' || m.home_goals > 0 || m.visitor_goals > 0) {
-        statusText = 'LIVE'; statusClass = 'live-text';
-      }
-
-      return `<a href="live10.html?gameid=${m.gameid}" class="match-card ${statusText === 'LIVE' ? 'is-live' : ''}"><div class="mc-team">${getLogoHtml(homeName)}<span class="mc-name">${homeName}</span></div><div class="mc-center"><div class="mc-score">${score}</div><div class="mc-status ${statusClass}">${statusText}</div></div><div class="mc-team away"><span class="mc-name">${visName}</span>${getLogoHtml(visName)}</div><div class="mc-date">${formatDate(m.date)}</div></a>`;
-    }).join("");
-
-    initVote(activeMatch.gameid, aHome, aVis);
-
-  } catch (e) { list.innerHTML = `<div class="error-msg">Ошибка: ${e.message}</div>`; }
-}
-
-
 async function loadStandings() {
   const tableWest = document.getElementById("table-west");
   const tableEast = document.getElementById("table-east");
