@@ -14,7 +14,7 @@
   .header { text-align: center; margin-bottom: 20px; }
   .header h1 { font-size: 32px; font-weight: 900; text-transform: uppercase; color: #fff; }
   .header h1 span { color: var(--home); }
-  
+
   .main-btn { display: block; width: 100%; background: #238636; color: #fff; text-align: center; padding: 16px; border-radius: 12px; font-size: 18px; font-weight: 900; text-transform: uppercase; text-decoration: none; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(35,134,54,0.3); transition: all 0.2s; }
   .main-btn.live { background: var(--home); box-shadow: 0 4px 15px rgba(248,81,73,0.3); }
   .tabs { display: flex; justify-content: center; background: var(--card); border-radius: 8px; margin-bottom: 20px; border: 1px solid var(--border); }
@@ -33,7 +33,7 @@
   .mc-status.live-text { color: var(--home); animation: pulse 2s infinite; }
   @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
   .mc-date { font-size: 11px; color: var(--muted); text-align: right; width: 45px; flex-shrink: 0; }
-  
+
   .table-section { display: none; background: var(--card); border-radius: 10px; padding: 15px; overflow-x: auto; border: 1px solid var(--border); }
   .table-section.active { display: block; }
   .conf-title { font-size: 18px; font-weight: 900; margin-bottom: 10px; color: #fff; }
@@ -46,12 +46,12 @@
   .standings td.pts { color: #fff; font-weight: 900; font-size: 16px; }
   .st-team { text-align: left; display: flex; align-items: center; gap: 10px; min-width: 160px; padding-left: 10px; font-weight: 700; }
   .st-logo { width: 22px; height: 22px; object-fit: contain; }
-  
+
   .form-badges { display: flex; gap: 4px; justify-content: center; }
   .f-badge { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 4px; font-size: 11px; font-weight: 900; color: #fff; }
   .f-w { background: var(--win); } .f-l { background: var(--lose); }
   .f-empty { color: var(--muted); font-size: 14px; font-weight: 700; }
-  
+
   tr.playoff-line td { border-bottom: 2px solid #484f58; }
 
   /* Крупное голосование */
@@ -73,7 +73,7 @@
   .ticker-item { color: #e6edf3; font-size: 15px; font-weight: 700; text-decoration: none; padding-right: 40px; }
   .ticker-item:hover { color: #58a6ff; }
   @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
-  
+
   .loading { text-align: center; color: var(--muted); padding: 40px; font-size: 15px; font-weight: 700; }
   .error-msg { text-align: center; color: #f85149; padding: 20px; font-weight: 700; font-size: 14px; }
 </style>
@@ -98,17 +98,17 @@
     <div class="tab active" onclick="switchMainTab('matches')">Матчи</div>
     <div class="tab" onclick="switchMainTab('tables')">Таблицы</div>
   </div>
-  
+
   <div id="tab-matches">
     <div id="matches-list"><div class="loading">Загрузка...</div></div>
-    
+
     <!-- Крупное голосование -->
     <div class="vote-block" id="vote-block" style="display:none;">
       <div class="vote-title" id="vote-title">Кто победит в матче?</div>
       <div id="vote-options"></div>
     </div>
   </div>
-  
+
   <div id="tab-tables" class="table-section">
     <div class="conf-title" style="color:#f85149;">Западная конференция</div>
     <table class="standings" id="table-west"><thead></thead><tbody></tbody></table>
@@ -130,15 +130,15 @@ const TEAM_LOGOS = { "Ак Барс": "53.png", "Адмирал": "418.png", "А
 const WEST = ["Локомотив", "ЦСКА", "Шанхай Дрэгонс", "Торпедо НН", "Спартак", "Северсталь", "Динамо Мн", "СКА", "Динамо М", "ХК Сочи", "Лада"];
 const EAST = ["Металлург Мг", "Нефтехимик", "Ак Барс", "Амур", "Барыс", "Салават Юлаев", "Автомобилист", "Адмирал", "Трактор", "Авангард", "Сибирь"];
 
-async function sb(path) { 
-  try { 
-    const r = await fetch(`${SUPABASE}/rest/v1/${path}`, { headers: { "apikey": KEY, "Authorization": "Bearer " + KEY } }); 
+async function sb(path) {
+  try {
+    const r = await fetch(`${SUPABASE}/rest/v1/${path}`, { headers: { "apikey": KEY, "Authorization": "Bearer " + KEY } });
     if (!r.ok) throw new Error("HTTP " + r.status);
-    return await r.json(); 
-  } catch(e) { 
-    console.error("Ошибка Supabase:", e); 
-    return null; 
-  } 
+    return await r.json();
+  } catch(e) {
+    console.error("Ошибка Supabase:", e);
+    return null;
+  }
 }
 
 function formatDate(d) { if(!d) return ""; const p = d.split("-"); return `${p[2]}.${p[1]}`; }
@@ -161,33 +161,35 @@ function switchMainTab(tab) {
 async function loadMatches() {
   const TEAM_FULL = { "АВТ": "Автомобилист", "АКБ": "Ак Барс", "АДМ": "Адмирал", "АМР": "Амур", "АВГ": "Авангард", "БАР": "Барыс", "ДИН": "Динамо М", "ДМН": "Динамо Мн", "ЛАД": "Лада", "ЛОК": "Локомотив", "ММГ": "Металлург Мг", "НХК": "Нефтехимик", "САЛ": "Салават Юлаев", "СЕВ": "Северсталь", "СИБ": "Сибирь", "СКА": "СКА", "СПА": "Спартак", "ТОР": "Торпедо НН", "ТРК": "Трактор", "СОЧ": "ХК Сочи", "ЦСК": "ЦСКА", "ДРК": "Шанхай Дрэгонс", "ШДР": "Шанхай Дрэгонс", "Драконы": "Шанхай Дрэгонс" };
   const list = document.getElementById("matches-list"), mainBtn = document.getElementById("main-btn");
-  
+
   try {
     const matches = await sb(`matches?select=gameid,date,home,visitor,home_goals,visitor_goals,winner,status&order=date.desc,gameid.desc&limit=15`);
     if (!matches || matches.length === 0) { list.innerHTML = '<div class="loading">Нет матчей в базе.</div>'; mainBtn.style.display = "none"; return; }
-    
-    // Выбираем активный матч: live, потом scheduled, потом последний
-    let activeMatch = matches.find(m => m.status === 'live') || matches.find(m => m.status === 'scheduled') || matches[0];
+
+    // Выбираем активный матч: live, потом scheduled/soon, потом последний
+    let activeMatch = matches.find(m => m.status === 'live')
+                   || matches.find(m => m.status === 'scheduled' || m.status === 'soon')
+                   || matches[0];
     let isLive = activeMatch.status === 'live';
-    
-    mainBtn.style.display = "block"; 
-    mainBtn.href = `live10.html?gameid=${activeMatch.gameid}`; 
+
+    mainBtn.style.display = "block";
+    mainBtn.href = `live10.html?gameid=${activeMatch.gameid}`;
     mainBtn.className = isLive ? "main-btn live" : "main-btn";
-    
+
     const aHome = TEAM_FULL[activeMatch.home] || activeMatch.home, aVis = TEAM_FULL[activeMatch.visitor] || activeMatch.visitor;
     mainBtn.innerHTML = isLive ? `🔴 Смотреть LIVE: ${aHome} — ${aVis}` : `▶ Смотреть матч: ${aHome} — ${aVis}`;
 
     list.innerHTML = matches.map(m => {
       const score = (m.home_goals !== null && m.visitor_goals !== null) ? `${m.home_goals} : ${m.visitor_goals}` : "- : -";
       const homeName = TEAM_FULL[m.home] || m.home, visName = TEAM_FULL[m.visitor] || m.visitor;
-      
+
       let statusText = 'Скоро', statusClass = '';
       if (m.status === 'finished' || m.winner) { statusText = 'Завершён'; }
       else if (m.status === 'live') { statusText = 'LIVE'; statusClass = 'live-text'; }
-      
+
       return `<a href="live10.html?gameid=${m.gameid}" class="match-card ${statusText === 'LIVE' ? 'is-live' : ''}"><div class="mc-team">${getLogoHtml(homeName)}<span class="mc-name">${homeName}</span></div><div class="mc-center"><div class="mc-score">${score}</div><div class="mc-status ${statusClass}">${statusText}</div></div><div class="mc-team away"><span class="mc-name">${visName}</span>${getLogoHtml(visName)}</div><div class="mc-date">${formatDate(m.date)}</div></a>`;
     }).join("");
-    
+
     initVote(activeMatch.gameid, aHome, aVis);
   } catch (e) { list.innerHTML = `<div class="error-msg">Ошибка: ${e.message}</div>`; }
 }
@@ -201,28 +203,26 @@ async function loadStandings() {
       const msg = `<tbody><tr><td colspan="12" style="text-align:center;color:#8b949e;padding:20px;">Нет данных.</td></tr></tbody>`;
       tableWest.innerHTML = msg; tableEast.innerHTML = msg; return;
     }
-    
+
     // Берем последние 200 матчей для расчета формы (сортируем от новых к старым)
     const matches = await sb(`matches?select=home,visitor,winner&order=date.desc&limit=200`) || [];
     const formMap = {};
-    
-    // Инициализируем массив для каждой команды из таблицы
+
     data.forEach(t => formMap[t.team] = []);
-    
-    // Идем от новых к старым (НЕ используем reverse!)
+
     matches.forEach(m => {
-      if (!m.winner) return; // Пропускаем матчи без победителя (ничьи/будущие)
+      if (!m.winner) return;
       const h = m.home, v = m.visitor;
-      
+
       if (!formMap[h]) formMap[h] = [];
       if (!formMap[v]) formMap[v] = [];
-      
-      if (m.winner === h) { 
-        if (formMap[h].length < 5) formMap[h].push(1); // Хозяева победили
-        if (formMap[v].length < 5) formMap[v].push(0); // Гости проиграли
-      } else if (m.winner === v) { 
-        if (formMap[v].length < 5) formMap[v].push(1); // Гости победили
-        if (formMap[h].length < 5) formMap[h].push(0); // Хозяева проиграли
+
+      if (m.winner === h) {
+        if (formMap[h].length < 5) formMap[h].push(1);
+        if (formMap[v].length < 5) formMap[v].push(0);
+      } else if (m.winner === v) {
+        if (formMap[v].length < 5) formMap[v].push(1);
+        if (formMap[h].length < 5) formMap[h].push(0);
       }
     });
 
@@ -238,19 +238,18 @@ async function loadStandings() {
     const renderConf = (rows, tableEl) => {
       rows.sort((a, b) => (b.pts || 0) - (a.pts || 0) || (b.w || 0) - (a.w || 0) || ((b.gf || 0) - (b.ga || 0)) - ((a.gf || 0) - (a.ga || 0)));
       let html = `<thead><tr><th>№</th><th style="text-align:left; padding-left:10px;">Команда</th><th>О</th><th>И</th><th>В</th><th>ВО</th><th>ВБ</th><th>ПБ</th><th>ПО</th><th>П</th><th>Ш</th><th>Форма</th></tr></thead><tbody>`;
-      
+
       rows.forEach((t, i) => {
         const isPlayoffLine = (i === 7);
-        // Разворачиваем форму, чтобы последние матчи были справа
         const form = (formMap[t.team] || []).slice().reverse();
         const formHtml = form.length > 0 ? `<div class="form-badges">${form.map(f => `<div class="f-badge ${f ? 'f-w' : 'f-l'}">${f ? 'W' : 'L'}</div>`).join("")}</div>` : `<span class="f-empty">-</span>`;
         const goalsStr = `${t.gf || 0}-${t.ga || 0}`;
-        
+
         html += `<tr class="${isPlayoffLine ? 'playoff-line' : ''}"><td class="rank">${i + 1}</td><td><div class="st-team">${getLogoHtml(t.team).replace('mc-logo', 'st-logo')} ${t.team}</div></td><td class="pts">${t.pts || 0}</td><td>${t.gp || 0}</td><td>${t.w || 0}</td><td>${t.otw || 0}</td><td>${t.sow || 0}</td><td>${t.sol || 0}</td><td>${t.otl || 0}</td><td>${t.l || 0}</td><td>${goalsStr}</td><td>${formHtml}</td></tr>`;
       });
       tableEl.innerHTML = html + "</tbody>";
     };
-    
+
     renderConf(westRows, tableWest);
     renderConf(eastRows, tableEast);
   } catch (e) { console.error(e); }
@@ -261,7 +260,7 @@ async function loadNews() {
     const twoDaysAgo = new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString();
     const query = `news?select=text,type,link,team&is_active=eq.true&or=(pub_date.gte.${twoDaysAgo},type.eq.injury)&order=pub_date.desc&limit=30`;
     const news = await sb(query);
-    const content = document.getElementById("ticker-content"); 
+    const content = document.getElementById("ticker-content");
     if (!content) return;
     if (!news || news.length === 0) { content.innerHTML = '<span class="ticker-item">Свежих новостей пока нет</span>'; return; }
     content.innerHTML = news.map(n => {
@@ -282,12 +281,12 @@ async function initVote(gid, home, visitor) {
   const block = document.getElementById("vote-block");
   const title = document.getElementById("vote-title");
   const options = document.getElementById("vote-options");
-  
+
   block.style.display = "block";
   title.textContent = `Кто победит: ${home} — ${visitor}?`;
 
   const voted = localStorage.getItem(`voted_${gid}`);
-  
+
   if (voted) {
     showVoteResults(gid, home, visitor, true);
   } else {
