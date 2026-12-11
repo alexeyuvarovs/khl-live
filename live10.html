@@ -10,11 +10,9 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font-family: 'Roboto Condensed', sans-serif; background: var(--bg); color: var(--text); padding-bottom: 20px; display: flex; flex-direction: column; min-height: 100vh; }
 
-  /* СЕЛЕКТОР МАТЧЕЙ — по ширине плашки (800px), а не на весь экран */
   #match-selector-container { background: #161b22; padding: 8px 12px; border-bottom: 1px solid var(--border); max-width: 800px; margin: 0 auto; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
   #match-select { width: 100%; padding: 10px; background: #0d1117; color: #fff; border: 1px solid #30363d; border-radius: 6px; font-weight: bold; font-family: inherit; font-size: 14px; }
 
-  /* ТВ-ПЛАШКА */
   .tv-scorebug { display: flex; justify-content: center; align-items: stretch; background: linear-gradient(180deg, rgba(22,27,34,1) 0%, rgba(13,17,23,1) 100%); border-bottom: 2px solid #30363d; height: 70px; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.5); max-width: 800px; margin: 0 auto; width: 100%; border-left: 1px solid #30363d; border-right: 1px solid #30363d; border-radius: 0 0 10px 10px; }
   .team-side { display: flex; align-items: center; flex: 1; gap: 8px; }
   .home-side { justify-content: flex-end; padding-right: 15px; }
@@ -25,33 +23,35 @@
   .tiny-logo { width: 36px; height: 36px; object-fit: contain; }
   .sog-box { display: flex; flex-direction: column; align-items: center; font-size: 10px; color: var(--muted); background: #21262d; padding: 2px 6px; border-radius: 4px; line-height: 1.1; }
   .sog-box b { font-size: 14px; color: #fff; }
-  /* min-width 150px: «МАТЧ ЗАВЕРШЁН» + бейдж «Б» требуют ~140px —
-     центр не прыгает по ширине при смене статуса */
   .score-center { display: flex; flex-direction: column; justify-content: center; align-items: center; background: #000; padding: 0 15px; min-width: 150px; border-left: 1px solid #30363d; border-right: 1px solid #30363d; }
   .score-numbers { font-size: 34px; font-weight: 900; letter-spacing: 2px; line-height: 1; display: flex; align-items: center; gap: 6px; }
   .score-divider { color: #484f58; font-size: 24px; }
 
-  /* БЕЙДЖ В СТРОКЕ СТАТУСА */
   .win-type-badge { display: inline-block; margin-left: 6px; padding: 1px 7px; border: 1px solid var(--muted, #888); border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.5px; vertical-align: middle; opacity: 0.85; color: #e6edf3; line-height: 1.4; }
 
-  /* gap в .period-time заменяет старый margin точки — зазор теперь 4px, а не 8px */
   .period-time { font-size: 12px; color: #8b949e; font-weight: 700; margin-top: 2px; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 4px; }
   .live-dot { width: 6px; height: 6px; background: #f85149; border-radius: 50%; display: inline-block; animation: pulse 1.5s infinite; }
   @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
   .penalty-timer { background: #f85149; color: #fff; font-size: 14px; font-weight: 900; padding: 2px 8px; border-radius: 4px; margin-top: 4px; display: none; animation: pulse-red 2s infinite; }
   @keyframes pulse-red { 0% { box-shadow: 0 0 0 0 rgba(248,81,73,0.7); } 70% { box-shadow: 0 0 0 6px rgba(248,81,73,0); } 100% { box-shadow: 0 0 0 0 rgba(248,81,73,0); } }
 
+  /* БЛОК СУДЕЙ И ПЕРИОДОВ */
   #match-info-block { max-width: 600px; margin: 10px auto 0; padding: 0 12px; display: none; }
-  .refs-container { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px; display: flex; justify-content: space-between; }
+  .refs-container { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px; display: flex; justify-content: space-between; margin-bottom: 8px; }
   .ref-col { flex: 1; font-size: 13px; color: var(--muted); }
   .ref-col.left { text-align: left; } .ref-col.right { text-align: right; }
   .ref-title { font-weight: 700; color: var(--text); margin-bottom: 4px; font-size: 11px; text-transform: uppercase; }
-  .shots-row { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: var(--muted); padding: 8px 4px 0; border-top: 1px solid var(--border); margin-top: 8px; }
+  
+  /* ПЛАШКИ ПЕРИОДОВ (ЧИПЫ) */
+  #periods-container { display: none; }
+  .periods-chips { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+  .period-chip { background: #21262d; border-radius: 4px; padding: 4px 8px; text-align: center; min-width: 50px; }
+  .period-chip-label { color: var(--muted); font-size: 10px; text-transform: uppercase; margin-bottom: 2px; }
+  .period-chip-value { font-weight: 700; color: var(--text); font-size: 13px; }
 
   .timeline-container { max-width: 600px; margin: 10px auto 0; padding: 0 12px; display: none; }
   .timeline-wrapper { background: var(--card); border-radius: 8px; padding: 8px 10px; }
   .timeline-bar { position: relative; height: 28px; background: #21262d; border-radius: 4px; margin-bottom: 4px; }
-  /* подписи теперь абсолютные — позиции задаёт renderTimeline */
   .tl-time-labels { position: relative; height: 12px; font-size: 10px; color: var(--muted); font-weight: 700; padding: 0 4px; }
 
   .tabs { display: flex; justify-content: center; background: var(--card); border-bottom: 1px solid var(--border); margin-bottom: 16px; margin-top: 10px; }
@@ -149,7 +149,7 @@
   </div>
 </div>
 
-<!-- БЛОК СУДЕЙ И БРОСКОВ -->
+<!-- БЛОК СУДЕЙ И ПЕРИОДОВ -->
 <div id="match-info-block">
   <div class="refs-container" style="display: none;">
     <div class="ref-col left">
@@ -161,9 +161,9 @@
       <div id="ref-lines">—</div>
     </div>
   </div>
-  <div class="shots-row" style="display: none;">
-    <span>Броски: <span id="shots-home" style="color: var(--home);">0</span></span>
-    <span>Броски: <span id="shots-away" style="color: var(--visitor);">0</span></span>
+  <!-- Контейнер для чипов периодов -->
+  <div id="periods-container">
+    <div class="periods-chips" id="periods-chips"></div>
   </div>
 </div>
 
@@ -213,7 +213,6 @@
 
 <div class="update-timer" id="update-timer">Обновление данных...</div>
 
-<!-- МОДАЛКА -->
 <div class="player-modal" id="player-modal" onclick="closePlayerModal(event)">
   <div class="player-modal-inner" onclick="event.stopPropagation()">
     <button type="button" class="close-btn" onclick="closePlayerModal(event)">&times;</button>
@@ -267,9 +266,9 @@ async function findLatestMatch() {
   const now = new Date();
   const today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
 
-  let matches = await sb(`matches?select=gameid,home,visitor,home_goals,visitor_goals,winner,status,win_type,referee_1,referee_2,linesman_1,linesman_2,home_shots,visitor_shots&date=eq.${today}&order=gameid.asc`);
+  let matches = await sb(`matches?select=gameid,home,visitor,home_goals,visitor_goals,winner,status,win_type,referee_1,referee_2,linesman_1,linesman_2,home_shots,visitor_shots,score_periods&date=eq.${today}&order=gameid.asc`);
   if (!matches || matches.length === 0) {
-    matches = await sb(`matches?select=gameid,home,visitor,home_goals,visitor_goals,winner,status,win_type,referee_1,referee_2,linesman_1,linesman_2,home_shots,visitor_shots&order=date.desc&limit=10`);
+    matches = await sb(`matches?select=gameid,home,visitor,home_goals,visitor_goals,winner,status,win_type,referee_1,referee_2,linesman_1,linesman_2,home_shots,visitor_shots,score_periods&order=date.desc&limit=10`);
   }
 
   if (matches && matches.length > 0) {
@@ -299,17 +298,14 @@ async function findLatestMatch() {
     homeTeam = m.home || "Хозяева";
     visitorTeam = m.visitor || "Гости";
 
-    // КОДЫ КОМАНД
     if (document.getElementById("home-code")) document.getElementById("home-code").textContent = TEAM_CODES[homeTeam] || homeTeam.substring(0,3).toUpperCase();
     if (document.getElementById("visitor-code")) document.getElementById("visitor-code").textContent = TEAM_CODES[visitorTeam] || visitorTeam.substring(0,3).toUpperCase();
 
-    // ПРАВИЛЬНЫЙ РЕНДЕР СЧЁТА: null → "–", 0 → "0"
     const hgEl = document.getElementById("score-home");
     const vgEl = document.getElementById("score-away");
     if (hgEl) hgEl.textContent = m.home_goals !== null ? m.home_goals : "–";
     if (vgEl) vgEl.textContent = m.visitor_goals !== null ? m.visitor_goals : "–";
 
-    // МЕТКА ОТ/ПБ (в строке статуса)
     const badgeEl = document.getElementById("win-type-badge");
     if (badgeEl) {
       if (m.status === 'finished' && m.win_type) {
@@ -321,28 +317,23 @@ async function findLatestMatch() {
       }
     }
 
-    // ПЕРИОД И SOG ПО СТАТУСУ
     const periodEl = document.getElementById("tv-period");
     const dotEl = document.getElementById("live-dot");
     if (m.status === 'scheduled' && periodEl) {
       periodEl.textContent = "Скоро";
       if (dotEl) dotEl.style.display = "none";
     } else if (m.status === 'finished' && periodEl) {
-      // finished без событий: updateHeaderStats не вызовется —
-      // ставим статус здесь, иначе навсегда висит «Загрузка...»
       periodEl.textContent = "Матч завершён";
       if (dotEl) dotEl.style.display = "none";
     }
     document.querySelectorAll(".sog-box").forEach(b => b.style.visibility = (m.status === 'scheduled') ? "hidden" : "visible");
 
-    // ЛОГОТИПЫ
     const hLogo = document.getElementById("home-logo");
     const vLogo = document.getElementById("visitor-logo");
+
     if (TEAM_LOGOS[homeTeam] && hLogo) { hLogo.src = SUPABASE_STORAGE + TEAM_LOGOS[homeTeam]; hLogo.style.display = "block"; } else if (hLogo) { hLogo.style.display = "none"; }
     if (TEAM_LOGOS[visitorTeam] && vLogo) { vLogo.src = SUPABASE_STORAGE + TEAM_LOGOS[visitorTeam]; vLogo.style.display = "block"; } else if (vLogo) { vLogo.style.display = "none"; }
 
-    // СУДЬИ: показываем только если есть данные.
-    // Броски живут в плашке (БР) — блок судей их не трогает.
     const infoBlock = document.getElementById("match-info-block");
     if (infoBlock) {
       const hasRefs = m.referee_1 || m.referee_2 || m.linesman_1 || m.linesman_2;
@@ -354,6 +345,7 @@ async function findLatestMatch() {
       } else {
         infoBlock.style.display = "none";
       }
+      renderPeriods(m);
     }
 
     return m;
@@ -361,6 +353,29 @@ async function findLatestMatch() {
   return null;
 }
 
+function renderPeriods(m) {
+  const infoBlock = document.getElementById("match-info-block");
+  const container = document.getElementById("periods-container");
+  const chipsEl = document.getElementById("periods-chips");
+  if (!infoBlock || !container || !chipsEl) return;
+
+  let periods = null;
+  try { periods = m.score_periods ? JSON.parse(m.score_periods) : null; } catch(e) {}
+  if (!Array.isArray(periods) || periods.length === 0) { container.style.display = "none"; return; }
+
+  // Периоды есть — блок информации показываем, даже если судей нет
+  // (вызов после блока судей: их ветка могла поставить "none")
+  const names = ["1-й", "2-й", "3-й", "ОТ", "Б"];
+  chipsEl.innerHTML = periods.map((score, i) => {
+    const label = names[i] || (i + 1) + "-й";
+    return `<div class="period-chip">
+      <div class="period-chip-label">${label}</div>
+      <div class="period-chip-value">${score}</div>
+    </div>`;
+  }).join("");
+  container.style.display = "block";
+  infoBlock.style.display = "block";
+}
 
 function switchMatch(gid) {
   if (!gid) return;
@@ -420,9 +435,6 @@ async function loadGoals() {
   const goals = await sb('goals?gameid=eq.' + currentGameid);
   goalsData = {};
 
-  // ГДE period >= 5 — послематчевые броски, это не голы.
-  // Финальный счёт серии даёт база (календарь), в goalsData им не место:
-  // иначе накопительный счёт маркеров едет ("1:3" в матче 3:2).
   if (goals && goals.length > 0) {
     goals.forEach(function(g) {
       if (Number(g.period) >= 5) return;
@@ -441,10 +453,6 @@ async function loadGoals() {
     }
   }
 
-  // ═══ ИСТОЧНИК СЧЁТА НА ПЛАШКЕ ═══
-  // scheduled → не трогаем (там «–» из findLatestMatch)
-  // finished  → не трогаем (база несёт финальный счёт с буллитами из календаря)
-  // live      → пересчитываем по событиям (единственный статус, где счёт из голёв)
   const st = window.currentMatchData ? window.currentMatchData.status : null;
 
   if (st === 'live') {
@@ -570,11 +578,18 @@ async function loadFeed() {
 
 function updateHeaderStats(events, maxPeriod) {
   let sA = 0, sB = 0;
-  events.forEach(e => { if (e.type === 'shot' && e.result !== 'miss') { if (e.team_ab === 'A') sA++; else sB++; } });
+  const matchObj = window.currentMatchData || {};
+
+  if (matchObj.home_shots !== undefined && matchObj.home_shots !== null) {
+      sA = matchObj.home_shots;
+      sB = matchObj.visitor_shots || 0;
+  } else {
+      events.forEach(e => { if (e.type === 'shot' && e.result !== 'miss') { if (e.team_ab === 'A') sA++; else sB++; } });
+  }
+
   if(document.getElementById("home-sog")) document.getElementById("home-sog").textContent = sA;
   if(document.getElementById("away-sog")) document.getElementById("away-sog").textContent = sB;
 
-  const matchObj = window.currentMatchData || {};
   if (matchObj.winner) {
     if(document.getElementById("tv-period")) document.getElementById("tv-period").textContent = "Матч завершён";
     if(document.getElementById("live-dot")) document.getElementById("live-dot").style.display = "none";
@@ -628,9 +643,6 @@ function renderTimeline() {
   bar.innerHTML = "";
   labels.innerHTML = "";
 
-  // Разделители и подписи — на реальных границах периодов (20'/40'),
-  // а не на равных долях: при шкале 65' равные доли (25/50/75) не совпадают
-  // с настоящими границами (30.8/61.5) — маркеры «висели» мимо линий
   for (let i = 1; i < boundaries.length - 1; i++) {
     const pos = (boundaries[i] / totalMinutes) * 100;
     const div = document.createElement("div");
@@ -642,7 +654,6 @@ function renderTimeline() {
     labels.appendChild(span);
   }
 
-  // Крайние подписи — прижаты к краям, не резались и не съезжали
   const first = document.createElement("span");
   first.textContent = "0'";
   first.style.cssText = "position:absolute;left:0;";
@@ -652,7 +663,6 @@ function renderTimeline() {
   last.style.cssText = "position:absolute;right:0;";
   labels.appendChild(last);
 
-  // Анти-наложение: соседние маркеры не ближе 6% (~37px на ширине 620px)
   const MIN_GAP = 6;
   let prevPos = -MIN_GAP * 2;
 
@@ -757,12 +767,11 @@ async function updateAll() {
       if (m) { window.currentMatchData = m; teamStatsData = null; await loadSeasonStats(); await loadRoster(); await loadGoals(); await loadPenalties(); await loadCommentary(); await loadFeed(); await loadShots(); }
       else if(document.getElementById("feed")) document.getElementById("feed").innerHTML = '<div class="loading">Нет матчей в базе.</div>';
     } else {
-      const matches = await sb(`matches?gameid=eq.${currentGameid}&select=winner,status,win_type,referee_1,referee_2,linesman_1,linesman_2,home_shots,visitor_shots`);
+      const matches = await sb(`matches?gameid=eq.${currentGameid}&select=winner,status,win_type,referee_1,referee_2,linesman_1,linesman_2,home_shots,visitor_shots,score_periods`);
       if (matches[0]) {
         window.currentMatchData = matches[0];
         const m = matches[0];
 
-        // МЕТКА ОТ/ПБ
         const badgeEl = document.getElementById("win-type-badge");
         if (badgeEl) {
           if (m.status === 'finished' && m.win_type) {
@@ -774,11 +783,10 @@ async function updateAll() {
           }
         }
 
-        // ПЕРИОД И SOG ПО СТАТУСУ
         const periodEl = document.getElementById("tv-period");
         const dotEl = document.getElementById("live-dot");
         if (m.status === 'scheduled' && periodEl) {
-          periodEl.textContent = "Скорo";
+          periodEl.textContent = "Скоро";
           if (dotEl) dotEl.style.display = "none";
         } else if (m.status === 'finished' && periodEl) {
           periodEl.textContent = "Матч завершён";
@@ -786,7 +794,6 @@ async function updateAll() {
         }
         document.querySelectorAll(".sog-box").forEach(b => b.style.visibility = (m.status === 'scheduled') ? "hidden" : "visible");
 
-        // СУДЬИ (без бросков — они в плашке)
         const infoBlock = document.getElementById("match-info-block");
         if (infoBlock) {
           const hasRefs = m.referee_1 || m.referee_2 || m.linesman_1 || m.linesman_2;
@@ -798,6 +805,7 @@ async function updateAll() {
           } else {
             infoBlock.style.display = "none";
           }
+          renderPeriods(m);
         }
       }
       await loadGoals();
@@ -811,7 +819,6 @@ async function updateAll() {
     isUpdating = false;
   }
 }
-
 
 setInterval(() => {
   const diff = Math.floor((Date.now() - lastUpdateTime) / 1000);
