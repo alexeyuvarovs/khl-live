@@ -49,7 +49,7 @@
   .period-chip-label { color: var(--muted); font-size: 10px; text-transform: uppercase; margin-bottom: 2px; }
   .period-chip-value { font-weight: 700; color: var(--text); font-size: 13px; }
 
-  .timeline-container { max-width: 600px; width: 100%; margin: 10px auto 0; padding: 0 12px; display: none; }
+  .timeline-container { max-width: 600px; margin: 10px auto 0; padding: 0 12px; display: none; }
   .timeline-wrapper { background: var(--card); border-radius: 8px; padding: 8px 10px; }
   .timeline-bar { position: relative; height: 28px; background: #21262d; border-radius: 4px; margin-bottom: 4px; }
   .tl-time-labels { position: relative; height: 12px; font-size: 10px; color: var(--muted); font-weight: 700; padding: 0 4px; }
@@ -266,12 +266,27 @@ async function findLatestMatch() {
   const now = new Date();
   const today = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
 
-  let matches = await sb(`matches?select=gameid,home,visitor,home_goals,visitor_goals,winner,status,win_type,referee_1,referee_2,linesman_1,linesman_2,home_shots,visitor_shots,score_periods&date=eq.${today}&order=gameid.asc`);
-  if (!matches || matches.length === 0) {
-    matches = await sb(`matches?select=gameid,home,visitor,home_goals,visitor_goals,winner,status,win_type,referee_1,referee_2,linesman_1,linesman_2,home_shots,visitor_shots,score_periods&order=date.desc&limit=10`);
+  const SEL = "select=gameid,home,visitor,home_goals,visitor_goals,winner,status,win_type,referee_1,referee_2,linesman_1,linesman_2,home_shots,visitor_shots,score_periods";
+  let matches = await sb(`matches?${SEL}&date=eq.${today}&order=gameid.asc`);
+
+  // gameid из URL — высший приоритет. Если матч не из сегодняшних — дотягиваем отдельно
+  const urlGid = new URLSearchParams(window.location.search).get('gameid');
+  if (urlGid && !(matches || []).find(m => m.gameid == urlGid)) {
+    const extra = await sb(`matches?${SEL}&gameid=eq.${urlGid}`);
+    if (extra && extra.length) matches = (matches || []).concat(extra);
+  }
+
+  // В селектор добавляем последние завершённые (чтобы можно было открыть свежие со счётом)
+  if (matches && matches.length > 0) {
+    const recent = await sb(`matches?${SEL}&status=eq.finished&order=date.desc&gameid.desc&limit=10`);
+    (recent || []).forEach(r => { if (!matches.find(m => m.gameid == r.gameid)) matches.push(r); });
   }
 
   if (matches && matches.length > 0) {
+    // Порядок в селекторе: live → завершённые (свежие сверху) → не начавшиеся
+    const rank = s => s === 'live' ? 0 : (s === 'finished' ? 1 : 2);
+    matches.sort((a, b) => rank(a.status) - rank(b.status) || (Number(b.gameid) - Number(a.gameid)));
+
     const select = document.getElementById("match-select");
     if (select) {
       select.innerHTML = matches.map(m => {
@@ -285,21 +300,19 @@ async function findLatestMatch() {
     const container = document.getElementById("match-selector-container");
     if (container) container.style.display = "block";
 
-    const urlParams = new URLSearchParams(window.location.search);
-    let activeGid = urlParams.get('gameid');
-    if (!activeGid || !matches.find(m => m.gameid == activeGid)) {
-      activeGid = matches[0].gameid;
-    }
+    // Активный матч: URL → live → последний завершённый → первый в списке
+    let m = urlGid ? matches.find(x => x.gameid == urlGid) : null;
+    if (!m) m = matches.find(x => x.status === 'live');
+    if (!m) m = matches.find(x => x.winner);
+    if (!m) m = matches[0];
 
-    if (select) select.value = activeGid;
-    const m = matches.find(m => m.gameid == activeGid);
-
+    if (select) select.value = String(m.gameid);
     currentGameid = m.gameid;
     homeTeam = m.home || "Хозяева";
     visitorTeam = m.visitor || "Гости";
 
-    if (document.getElementById("home-code")) document.getElementById("home-code").textContent = TEAM_CODES[homeTeam] || homeTeam.substring(0,3).toUpperCase();
-    if (document.getElementById("visitor-code")) document.getElementById("visitor-code").textContent = TEAM_CODES[visitorTeam] || visitorTeam.substring(0,3).toUpperCase();
+    if (document.getElementById("home-code")) document.getElementById("home-code").textContent = TEAM_CODES[homeTeam] || homeTeam.substring(0, 3).toUpperCase();
+    if (document.getElementById("visitor-code")) document.getElementById("visitor-code").textContent = TEAM_CODES[visitorTeam] || visitorTeam.substring(0, 3).toUpperCase();
 
     const hgEl = document.getElementById("score-home");
     const vgEl = document.getElementById("score-away");
@@ -330,7 +343,6 @@ async function findLatestMatch() {
 
     const hLogo = document.getElementById("home-logo");
     const vLogo = document.getElementById("visitor-logo");
-
     if (TEAM_LOGOS[homeTeam] && hLogo) { hLogo.src = SUPABASE_STORAGE + TEAM_LOGOS[homeTeam]; hLogo.style.display = "block"; } else if (hLogo) { hLogo.style.display = "none"; }
     if (TEAM_LOGOS[visitorTeam] && vLogo) { vLogo.src = SUPABASE_STORAGE + TEAM_LOGOS[visitorTeam]; vLogo.style.display = "block"; } else if (vLogo) { vLogo.style.display = "none"; }
 
