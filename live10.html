@@ -13,7 +13,7 @@
   #match-selector-container { background: #161b22; padding: 8px 12px; border-bottom: 1px solid var(--border); max-width: 800px; margin: 0 auto; border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
   #match-select { width: 100%; padding: 10px; background: #0d1117; color: #fff; border: 1px solid #30363d; border-radius: 6px; font-weight: bold; font-family: inherit; font-size: 14px; }
 
-  .tv-scorebug { display: flex; justify-content: center; align-items: stretch; background: linear-gradient(180deg, rgba(22,27,34,1) 0%, rgba(13,17,23,1) 100%); border-bottom: 2px solid #30363d; height: 70px; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.5); max-width: 800px; margin: 0 auto; width: 100%; border-left: 1px solid #30363d; border-right: 1px solid #30363d; border-radius: 0 0 10px 10px; }
+  .tv-scorebug { display: flex; justify-content: center; align-items: stretch; background: linear-gradient(180deg, rgba(22,27,34,1) 0%, rgba(13,17,23,1) 100%); border-bottom: 2px solid #30363d; height: 70px; position: sticky; top: 0; z-index: 100; box-shadow: 0 4px 12px rgba(0,0,0,0.5); max-width: 800px; margin: 0 auto; width: 100%; border-left: 1px solid #30363d; border-right: 1px solid #30363d; border-radius: 0 0 10px 10px;   flex-wrap: nowrap; overflow: hidden; }
   .team-side { display: flex; align-items: center; flex: 1; gap: 8px; }
   .home-side { justify-content: flex-end; padding-right: 15px; }
   .away-side { justify-content: flex-start; padding-left: 15px; }
@@ -34,6 +34,15 @@
   @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
   .penalty-timer { background: #f85149; color: #fff; font-size: 14px; font-weight: 900; padding: 2px 8px; border-radius: 4px; margin-top: 4px; display: none; animation: pulse-red 2s infinite; }
   @keyframes pulse-red { 0% { box-shadow: 0 0 0 0 rgba(248,81,73,0.7); } 70% { box-shadow: 0 0 0 6px rgba(248,81,73,0); } 100% { box-shadow: 0 0 0 0 rgba(248,81,73,0); } }
+  @media (max-width: 480px) {
+    .team-code { font-size: 16px; }
+    .tiny-logo { width: 26px; height: 26px; }
+    .sog-box { display: none; }
+    .score-center { min-width: 120px; padding: 0 8px; }
+    .score-numbers { font-size: 26px; }
+    .home-side { padding-right: 8px; }
+    .away-side { padding-left: 8px; }
+  }
 
   /* БЛОК СУДЕЙ И ПЕРИОДОВ */
   #match-info-block { max-width: 600px; margin: 10px auto 0; padding: 0 12px; display: none; }
