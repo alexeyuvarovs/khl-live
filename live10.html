@@ -277,21 +277,22 @@ async function findLatestMatch() {
 
   const SEL = "select=gameid,home,visitor,home_goals,visitor_goals,winner,status,win_type,referee_1,referee_2,linesman_1,linesman_2,home_shots,visitor_shots,score_periods";
   let matches = await sb(`matches?${SEL}&date=eq.${today}&order=gameid.asc`);
+  if (!Array.isArray(matches)) matches = [];
 
   // gameid из URL — высший приоритет. Если матч не из сегодняшних — дотягиваем отдельно
   const urlGid = new URLSearchParams(window.location.search).get('gameid');
-  if (urlGid && !(matches || []).find(m => m.gameid == urlGid)) {
+  if (urlGid && !matches.find(m => m.gameid == urlGid)) {
     const extra = await sb(`matches?${SEL}&gameid=eq.${urlGid}`);
-    if (extra && extra.length) matches = (matches || []).concat(extra);
+    if (Array.isArray(extra)) matches = matches.concat(extra);
   }
 
   // В селектор добавляем последние завершённые (чтобы можно было открыть свежие со счётом)
-  if (matches && matches.length > 0) {
-    const recent = await sb(`matches?${SEL}&status=eq.finished&order=date.desc&gameid.desc&limit=10`);
-    (recent || []).forEach(r => { if (!matches.find(m => m.gameid == r.gameid)) matches.push(r); });
+  const recent = await sb(`matches?${SEL}&status=eq.finished&order=date.desc,gameid.desc&limit=10`);
+  if (Array.isArray(recent)) {
+    recent.forEach(r => { if (!matches.find(m => m.gameid == r.gameid)) matches.push(r); });
   }
 
-  if (matches && matches.length > 0) {
+  if (matches.length > 0) {
     // Порядок в селекторе: live → завершённые (свежие сверху) → не начавшиеся
     const rank = s => s === 'live' ? 0 : (s === 'finished' ? 1 : 2);
     matches.sort((a, b) => rank(a.status) - rank(b.status) || (Number(b.gameid) - Number(a.gameid)));
@@ -373,6 +374,7 @@ async function findLatestMatch() {
   }
   return null;
 }
+
 
 function renderPeriods(m) {
   const infoBlock = document.getElementById("match-info-block");
@@ -516,7 +518,13 @@ async function loadFeed() {
     const events = await sb(`game_legend?gameid=eq.${currentGameid}&order=period.desc,time_ms.desc&limit=40`);
     const feed = document.getElementById("feed");
 
-    if (!events || events.length === 0) { feed.innerHTML = '<div class="loading">Событий пока нет...</div>'; return; }
+    if (!events || events.length === 0) {
+      feed.innerHTML = '<div class="loading">Событий пока нет...</div>';
+      const tc = document.getElementById("timeline-container");
+      if (tc) tc.style.display = "none";
+      if (document.getElementById("pen-timer")) document.getElementById("pen-timer").style.display = "none";
+      return;
+    }
 
     const maxPeriod = Math.max(...events.map(e => e.period));
     updateHeaderStats(events, maxPeriod);
@@ -688,7 +696,12 @@ function renderTimeline() {
   let prevPos = -MIN_GAP * 2;
 
   goals.forEach(g => {
-    const minuteInPeriod = parseTimeStr(g.time_ms) / 60;
+    let minuteInPeriod = parseTimeStr(g.time_ms) / 60;
+const per = Number(g.period);
+// сквозное время матча (59:02 в 3-м периоде) → время внутри периода (19:02)
+if (per >= 2 && minuteInPeriod > 20) minuteInPeriod = minuteInPeriod - (per - 1) * 20;
+minuteInPeriod = Math.max(0, Math.min(19.99, minuteInPeriod));
+
     let position = ((Number(g.period) - 1) * 20 + minuteInPeriod) / totalMinutes * 100;
     if (isNaN(position)) position = 50;
     if (position - prevPos < MIN_GAP) position = prevPos + MIN_GAP;
@@ -838,6 +851,8 @@ async function updateAll() {
     console.error("Ошибка обновления:", e);
   } finally {
     isUpdating = false;
+  const tc = document.getElementById("timeline-container");
+  if (tc) tc.style.display = "none";
   }
 }
 
