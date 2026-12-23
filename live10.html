@@ -411,6 +411,10 @@ function switchMatch(gid) {
   lastMaxEventId = 0;
   isUpdating = false;
 
+  // Сразу прячем таймлайн от предыдущего матча, чтобы не мигал старым
+  const tc = document.getElementById("timeline-container");
+  if (tc) tc.style.display = "none";
+
   document.getElementById("feed").innerHTML = '<div class="loading">Загрузка...</div>';
   updateAll();
 }
@@ -846,13 +850,12 @@ async function updateAll() {
       await loadFeed();
       await loadCommentary();
     }
-    lastUpdateTime = Date.now(); if(document.getElementById("update-timer")) document.getElementById("update-timer").textContent = "Обновлено только что";
+    lastUpdateTime = Date.now();
+    if(document.getElementById("update-timer")) document.getElementById("update-timer").textContent = "Обновлено только что";
   } catch (e) {
     console.error("Ошибка обновления:", e);
   } finally {
     isUpdating = false;
-  const tc = document.getElementById("timeline-container");
-  if (tc) tc.style.display = "none";
   }
 }
 
