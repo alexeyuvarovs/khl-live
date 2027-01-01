@@ -51,6 +51,13 @@
   .ref-col { flex: 1; font-size: 13px; color: var(--muted); }
   .ref-col.left { text-align: left; } .ref-col.right { text-align: right; }
   .ref-title { font-weight: 700; color: var(--text); margin-bottom: 4px; font-size: 11px; text-transform: uppercase; }
+.ref-col { min-width: 0; }
+.ref-col .ref-title { margin-bottom: 4px; }
+.ref-col div:last-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
   
   /* ПЛАШКИ ПЕРИОДОВ (ЧИПЫ) */
   #periods-container { display: none; }
